@@ -4,23 +4,23 @@
    ========================================================= */
 
 :root {
-  --primary: #0052CC;
-  --primary-dark: #003E99;
-  --primary-light: #EBF3FF;
-  --accent: #FF6B00;
-  --accent-dark: #E05E00;
-  --accent-light: #FFF2E8;
-  --green: #0F9D58;
-  --green-light: #E6F7EE;
+  --primary: #138808;        /* India Green */
+  --primary-dark: #0D6404;
+  --primary-light: #E8F6E8;
+  --accent: #FF671F;         /* Saffron */
+  --accent-dark: #E05300;
+  --accent-light: #FFF3EB;
+  --green: #138808;
+  --green-light: #E8F6E8;
   --whatsapp: #25D366;
-  --bg: #F4F6FA;
+  --bg: #F4F7F4;
   --surface: #FFFFFF;
-  --text-main: #172B4D;
-  --text-muted: #5E6C84;
-  --border: #DFE1E6;
-  --shadow-sm: 0 2px 6px rgba(9, 30, 66, 0.06);
-  --shadow-md: 0 8px 24px rgba(9, 30, 66, 0.10);
-  --shadow-lg: 0 16px 40px rgba(9, 30, 66, 0.18);
+  --text-main: #132A13;
+  --text-muted: #526652;
+  --border: #D5E2D5;
+  --shadow-sm: 0 2px 6px rgba(13, 100, 4, 0.06);
+  --shadow-md: 0 8px 24px rgba(13, 100, 4, 0.10);
+  --shadow-lg: 0 16px 40px rgba(13, 100, 4, 0.18);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
@@ -55,8 +55,8 @@ body {
 
 /* ---------------- Top Utility Bar ---------------- */
 .top-bar {
-  background: #0B1F42;
-  color: #CBD5E1;
+  background: #072e04;
+  color: #d8e8d8;
   font-size: 0.8rem;
   padding: 7px 0;
 }
@@ -364,7 +364,7 @@ body {
 
 /* ---------------- Hero & Promo Grid ---------------- */
 .hero-section {
-  background: linear-gradient(180deg, #EBF3FF 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #E8F6e8 0%, #FFF8F2 55%, var(--bg) 100%);
   padding: 28px 0 18px;
 }
 
@@ -925,7 +925,7 @@ body {
 }
 
 .app-banner-card {
-  background: linear-gradient(135deg, #0B1F42 0%, #0052CC 100%);
+  background: linear-gradient(135deg, #072e04 0%,138808 60%, #ff671f 100%);
   border-radius: 22px;
   padding: 36px 42px;
   color: #fff;
@@ -1078,8 +1078,8 @@ body {
 
 /* ---------------- Footer ---------------- */
 .site-footer {
-  background: #0B1F42;
-  color: #CBD5E1;
+  background: #072e04;
+  color: #d8e8d8;
   padding-top: 44px;
 }
 
@@ -1462,7 +1462,7 @@ body {
   top: 24px;
   left: 50%;
   transform: translateX(-50%) translateY(-100px);
-  background: #0B1F42;
+  background: #072e04;
   color: #fff;
   padding: 12px 22px;
   border-radius: 30px;
