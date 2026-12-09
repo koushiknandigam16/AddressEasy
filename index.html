@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AddressEasy — India's Local Search, B2B & Services Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-links">
+        <span><i class="fa-solid fa-bolt text-accent"></i> India's #1 Local Discovery & B2B Marketplace</span>
+        <span class="divider">|</span>
+        <a href="#app-download"><i class="fa-brands fa-android"></i> Get Android App</a>
+      </div>
+      <div class="top-actions">
+        <a href="#advertise" onclick="openModal('advertiseModal'); return false;"><i class="fa-solid fa-bullhorn"></i> Advertise</a>
+        <span class="divider">|</span>
+        <button class="free-listing-badge" onclick="openModal('listingModal')">
+          <span class="pulse-dot"></span> Free Listing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <!-- Logo -->
+      <a href="#" class="brand-logo" onclick="resetFilters(); return false;">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="10" fill="url(#ae_grad)"/>
+          <path d="M20 8C14.48 8 10 12.48 10 18C10 25.5 20 33 20 33C20 33 30 25.5 30 18C30 12.48 25.52 8 20 8ZM20 21.5C18.07 21.5 16.5 19.93 16.5 18C16.5 16.07 18.07 14.5 20 14.5C21.93 14.5 23.5 16.07 23.5 18C23.5 19.93 21.93 21.5 20 21.5Z" fill="white"/>
+          <circle cx="28" cy="11" r="4" fill="#FF6B00" stroke="white" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="ae_grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0052CC"/>
+              <stop offset="1" stop-color="#003580"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Address<span class="accent">Easy</span></span>
+          <span class="brand-tag">Search Anything, Anywhere</span>
+        </div>
+      </a>
+
+      <!-- Unified Search Bar -->
+      <div class="search-wrapper">
+        <div class="city-selector">
+          <i class="fa-solid fa-location-dot loc-icon"></i>
+          <select id="citySelect" aria-label="Select City" onchange="handleCityChange()">
+            <option value="All Cities">All India</option>
+            <option value="Visakhapatnam" selected>Visakhapatnam</option>
+            <option value="Vijayawada">Vijayawada</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+          <button class="gps-btn" title="Detect Current Location" onclick="detectLocation()">
+            <i class="fa-solid fa-crosshairs"></i>
+          </button>
+        </div>
+
+        <div class="search-input-box">
+          <input type="text" id="searchInput" placeholder="Search for Restaurants, Plumbers, Doctors, Hotels..." oninput="handleSearchInput()" onkeypress="if(event.key==='Enter') applyFilters()" />
+          <button class="clear-search" id="clearSearchBtn" onclick="clearSearch()" style="display:none;" title="Clear">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <button class="voice-btn" id="voiceBtn" title="Voice Search" onclick="triggerVoiceSearch()">
+            <i class="fa-solid fa-microphone"></i>
+          </button>
+          <button class="search-submit-btn" onclick="applyFilters()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- User Actions -->
+      <div class="header-actions">
+        <button class="icon-action-btn" title="Saved Businesses" onclick="toggleSavedView()">
+          <i class="fa-regular fa-bookmark" id="savedNavIcon"></i>
+          <span class="badge-count" id="savedCount">0</span>
+        </button>
+        <button class="icon-action-btn" title="Notifications" onclick="openModal('notifModal')">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge-dot"></span>
+        </button>
+        <button class="login-btn" id="authBtn" onclick="openModal('loginModal')">
+          <i class="fa-regular fa-user"></i>
+          <span>Login / Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Quick Promo Banners -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-header">
+        <h1>Search across <span class="highlight">4.2 Crore+</span> Businesses & Services</h1>
+        <p>Verified phone numbers, instant best quotes, real customer reviews & direct WhatsApp chat.</p>
+      </div>
+
+      <!-- 6 Feature Promo Cards (Justdial Style) -->
+      <div class="promo-grid">
+        <div class="promo-card card-b2b" onclick="filterByCategory('B2B & Wholesale')">
+          <div class="promo-info">
+            <span class="promo-tag">B2B</span>
+            <h3>Wholesale & Industrial</h3>
+            <p>Connect with verified manufacturers</p>
+            <span class="promo-cta">Explore <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-industry"></i></div>
+        </div>
+
+        <div class="promo-card card-repairs" onclick="filterByCategory('Home Services')">
+          <div class="promo-info">
+            <span class="promo-tag">ON-DEMAND</span>
+            <h3>Repairs & Services</h3>
+            <p>AC, Plumber, Electrician in 60 mins</p>
+            <span class="promo-cta">Book Now <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        </div>
+
+        <div class="promo-card card-health" onclick="filterByCategory('Doctors & Hospitals')">
+          <div class="promo-info">
+            <span class="promo-tag">HEALTHCARE</span>
+            <h3>Doctors & Clinics</h3>
+            <p>Book appointments & 24/7 pharmacies</p>
+            <span class="promo-cta">Find Care <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-stethoscope"></i></div>
+        </div>
+
+        <div class="promo-card card-realestate" onclick="filterByCategory('Real Estate')">
+          <div class="promo-info">
+            <span class="promo-tag">PROPERTY</span>
+            <h3>Real Estate & Rentals</h3>
+            <p>Flats, PG, Commercial spaces</p>
+            <span class="promo-cta">Browse <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-building"></i></div>
+        </div>
+
+        <div class="promo-card card-packers" onclick="filterByCategory('Packers & Movers')">
+          <div class="promo-info">
+            <span class="promo-tag">SHIFTING</span>
+            <h3>Packers & Movers</h3>
+            <p>Safe home & vehicle relocation</p>
+            <span class="promo-cta">Get Quotes <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        </div>
+
+        <div class="promo-card card-travel" onclick="filterByCategory('Hotels & Travel')">
+          <div class="promo-info">
+            <span class="promo-tag">STAY & GO</span>
+            <h3>Hotels & Cab Rentals</h3>
+            <p>Best tariff deals across India</p>
+            <span class="promo-cta">Check Deals <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="promo-icon"><i class="fa-solid fa-hotel"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20-Category Icon Grid -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Popular Categories</h2>
+        <button class="toggle-cats-btn" id="toggleCatsBtn" onclick="toggleMoreCategories()">
+          View All 20 Categories <i class="fa-solid fa-chevron-down"></i>
+        </button>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Directory Listings & Filter Bar -->
+  <main class="directory-section" id="directorySection">
+    <div class="container">
+      <!-- Filter & Sort Controls -->
+      <div class="filter-bar">
+        <div class="filter-left">
+          <h2 id="resultsHeading">Top Businesses in Visakhapatnam</h2>
+          <span class="results-count" id="resultsCount">(0 listings)</span>
+        </div>
+
+        <div class="filter-controls">
+          <select id="categoryFilter" onchange="applyFilters()" aria-label="Filter by Category">
+            <option value="All">All Categories</option>
+          </select>
+
+          <button class="filter-chip" id="chipVerified" onclick="toggleChip('verified')">
+            <i class="fa-solid fa-circle-check"></i> AE Verified
+          </button>
+
+          <button class="filter-chip" id="chipTopRated" onclick="toggleChip('topRated')">
+            <i class="fa-solid fa-star"></i> 4.5+ Rated
+          </button>
+
+          <button class="filter-chip" id="chipOpenNow" onclick="toggleChip('openNow')">
+            <i class="fa-regular fa-clock"></i> Open Now
+          </button>
+
+          <select id="sortSelect" onchange="applyFilters()" aria-label="Sort Results">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="rating">Rating: High to Low</option>
+            <option value="reviews">Most Reviewed</option>
+            <option value="experience">Years in Business</option>
+          </select>
+
+          <button class="reset-btn" onclick="resetFilters()" title="Reset All Filters">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Filter Pills -->
+      <div class="active-pills" id="activePills"></div>
+
+      <!-- Business Cards Feed -->
+      <div class="listings-grid" id="listingsGrid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon"><i class="fa-solid fa-store-slash"></i></div>
+        <h3>No matching businesses found</h3>
+        <p>Try clearing some filters, switching cities, or add this business for free!</p>
+        <div class="empty-actions">
+          <button class="btn-secondary" onclick="resetFilters()">Reset Filters</button>
+          <button class="btn-primary" onclick="openModal('listingModal')">+ Add Business Free</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Android App Promo Banner -->
+  <section class="app-banner-section" id="app-download">
+    <div class="container">
+      <div class="app-banner-card">
+        <div class="app-banner-content">
+          <span class="app-pill"><i class="fa-brands fa-android"></i> ANDROID APP AVAILABLE</span>
+          <h2>Take AddressEasy in Your Pocket</h2>
+          <p>Instant GPS search, one-tap calling, offline saved numbers, and real-time quote notifications from local vendors on Android.</p>
+
+          <div class="sms-link-box">
+            <span class="country-code">+91</span>
+            <input type="tel" id="appSmsPhone" maxlength="10" placeholder="Enter 10-digit mobile number" />
+            <button onclick="sendAppLink()">Get App Link</button>
+          </div>
+          <p class="sms-feedback" id="smsFeedback"></p>
+
+          <div class="store-badges">
+            <button class="play-store-btn" onclick="showToast('Downloading AddressEasy_v1.0.apk...')">
+              <i class="fa-brands fa-google-play"></i>
+              <div>
+                <small>GET IT ON</small>
+                <strong>Google Play / APK</strong>
+              </div>
+            </button>
+            <div class="app-stats">
+              <div><strong>4.8 ★</strong><span>Play Rating</span></div>
+              <div><strong>50K+</strong><span>Downloads</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-banner-visual">
+          <div class="qr-card">
+            <div class="qr-box">
+              <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <span>Scan to Download Android App</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo footer-logo">
+          <span class="brand-name text-white">Address<span class="accent">Easy</span></span>
+        </div>
+        <p>Connecting millions of buyers with verified local businesses, service providers, and B2B suppliers across India.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="openModal('listingModal'); return false;">Free Business Listing</a></li>
+          <li><a href="#" onclick="openModal('advertiseModal'); return false;">Advertise with Us</a></li>
+          <li><a href="#app-download">Download Android App</a></li>
+          <li><a href="#" onclick="toggleSavedView(); return false;">Saved Bookmarks</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Verticals</h4>
+        <ul>
+          <li><a href="#directorySection" onclick="filterByCategory('Restaurants')">Restaurants & Cafes</a></li>
+          <li><a href="#directorySection" onclick="filterByCategory('Doctors & Hospitals')">Doctors & Hospitals</a></li>
+          <li><a href="#directorySection" onclick="filterByCategory('Home Services')">Home Repairs & Services</a></li>
+          <li><a href="#directorySection" onclick="filterByCategory('B2B & Wholesale')">B2B Industrial Suppliers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Popular Cities</h4>
+        <ul>
+          <li><a href="#directorySection" onclick="selectCityQuick('Visakhapatnam')">Visakhapatnam</a></li>
+          <li><a href="#directorySection" onclick="selectCityQuick('Vijayawada')">Vijayawada</a></li>
+          <li><a href="#directorySection" onclick="selectCityQuick('Hyderabad')">Hyderabad</a></li>
+          <li><a href="#directorySection" onclick="selectCityQuick('Bengaluru')">Bengaluru</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 AddressEasy Technologies Pvt. Ltd. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS & DRAWERS ================= -->
+
+  <!-- 1. Business Detail & Reviews Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="modal-box modal-lg">
+      <button class="modal-close" onclick="closeModal('detailModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 2. Get Best Deal (Instant Quote) Modal -->
+  <div class="modal-overlay" id="quoteModal" onclick="closeModalOnBackdrop(event, 'quoteModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('quoteModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-icon orange"><i class="fa-solid fa-bolt"></i></div>
+      <h3 class="modal-title">Get Best Deal Instantly</h3>
+      <p class="modal-subtitle" id="quoteTargetText">Receive competitive quotes on WhatsApp & SMS within 15 minutes.</p>
+      <form onsubmit="submitQuoteForm(event)">
+        <input type="hidden" id="quoteBizId" />
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" id="quoteUserName" required placeholder="e.g. Koushik Nandigam" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number (for OTP/Quotes) *</label>
+          <input type="tel" id="quoteUserPhone" required maxlength="10" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Requirement Details *</label>
+          <textarea id="quoteRequirement" rows="3" required placeholder="Describe what service, product, or booking you need..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Get Free Quotes Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Free Business Listing Modal -->
+  <div class="modal-overlay" id="listingModal" onclick="closeModalOnBackdrop(event, 'listingModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('listingModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-icon blue"><i class="fa-solid fa-store"></i></div>
+      <h3 class="modal-title">List Your Business for FREE</h3>
+      <p class="modal-subtitle">Reach thousands of local customers on AddressEasy Web & Android App.</p>
+      <form onsubmit="submitListingForm(event)">
+        <div class="form-group">
+          <label>Business / Shop Name *</label>
+          <input type="text" id="newBizName" required placeholder="e.g. Sri Sai Electricals & Hardware" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="newBizCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <select id="newBizCity" required>
+              <option value="Visakhapatnam">Visakhapatnam</option>
+              <option value="Vijayawada">Vijayawada</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Locality / Area *</label>
+            <input type="text" id="newBizArea" required placeholder="e.g. MVP Colony" />
+          </div>
+          <div class="form-group">
+            <label>Contact Phone *</label>
+            <input type="tel" id="newBizPhone" required maxlength="10" placeholder="9876543210" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Services / Specialties (comma separated)</label>
+          <input type="text" id="newBizTags" placeholder="e.g. Home Wiring, Inverter Repair, 24/7 Service" />
+        </div>
+        <button type="submit" class="btn-primary full-width">Publish Business Live</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Login / OTP Modal -->
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOnBackdrop(event, 'loginModal')">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-icon blue"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3 class="modal-title">Welcome to AddressEasy</h3>
+      <p class="modal-subtitle">Login with your mobile number to manage bookings, reviews & listings.</p>
+      <form onsubmit="submitLoginForm(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="loginName" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="loginPhone" required maxlength="10" placeholder="Enter 10-digit number" />
+        </div>
+        <button type="submit" class="btn-primary full-width">Verify & Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Advertise Modal -->
+  <div class="modal-overlay" id="advertiseModal" onclick="closeModalOnBackdrop(event, 'advertiseModal')">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" onclick="closeModal('advertiseModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header-icon orange"><i class="fa-solid fa-crown"></i></div>
+      <h3 class="modal-title">AddressEasy AE Trust & Ads</h3>
+      <p class="modal-subtitle">Rank #1 in your city & get verified high-intent customer leads daily.</p>
+      <ul class="perk-list">
+        <li><i class="fa-solid fa-check"></i> Top Search Placement & AE Trust Stamp</li>
+        <li><i class="fa-solid fa-check"></i> Instant WhatsApp & Call Lead Alerts</li>
+        <li><i class="fa-solid fa-check"></i> Dedicated Business Mini-Website</li>
+      </ul>
+      <button class="btn-primary full-width" onclick="closeModal('advertiseModal'); openModal('listingModal');">Start with Free Listing</button>
+    </div>
+  </div>
+
+  <!-- 6. Notifications Modal -->
+  <div class="modal-overlay" id="notifModal" onclick="closeModalOnBackdrop(event, 'notifModal')">
+    <div class="modal-box modal-sm">
+      <button class="modal-close" onclick="closeModal('notifModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title"><i class="fa-solid fa-bell text-primary"></i> Notifications</h3>
+      <div class="notif-list" id="notifList">
+        <div class="notif-item">
+          <strong>Welcome to AddressEasy!</strong>
+          <p>Explore verified local businesses or list your shop for free today.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Quick Chat Drawer -->
+  <div class="wa-drawer" id="waDrawer">
+    <div class="wa-header">
+      <div class="wa-biz-info">
+        <i class="fa-brands fa-whatsapp"></i>
+        <div>
+          <strong id="waBizName">Business Chat</strong>
+          <small>Typically replies in 5 mins</small>
+        </div>
+      </div>
+      <button onclick="closeWaDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="wa-messages" id="waMessages"></div>
+    <div class="wa-input-row">
+      <input type="text" id="waInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendWaMessage()" />
+      <button onclick="sendWaMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- Centered Custom Toast Notification -->
+  <div class="custom-toast" id="customToast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
